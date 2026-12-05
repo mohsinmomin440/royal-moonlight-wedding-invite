@@ -29,9 +29,9 @@ For visual checks, drive headless Chrome over the DevTools protocol: `Emulation.
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/deploy.yml`, which builds with `BASE_PATH=/<repo>/` and publishes to GitHub Pages. The repo is `mohsinmomin440/wedding-site-template`, live at `https://mohsinmomin440.github.io/wedding-site-template/`. The Pages source must be set to "GitHub Actions".
+Pushing to `main` runs `.github/workflows/deploy.yml`, which builds with `BASE_PATH=/<repo>/` and publishes to GitHub Pages. The repo is `mohsinmomin440/wedding-invitation_moonlight`, live at `https://mohsinmomin440.github.io/wedding-invitation_moonlight/`. The Pages source must be set to "GitHub Actions".
 
-Because the site is served from a subfolder, every runtime asset URL must be built from `import.meta.env.BASE_URL`: use `img()` from `src/asset.js` for `public/images`, `photos/` paths in Gallery and Couple, and the audio in MusicButton. Never hard-code `/images/...` in JSX. To reproduce the Pages build in Git Bash: `MSYS_NO_PATHCONV=1 BASE_PATH=/wedding-site-template/ npm run build`.
+Because the site is served from a subfolder, every runtime asset URL must be built from `import.meta.env.BASE_URL`: use `img()` from `src/asset.js` for `public/images`, `photos/` paths in Gallery and Couple, and the audio in MusicButton. Never hard-code `/images/...` in JSX. To reproduce the Pages build in Git Bash: `MSYS_NO_PATHCONV=1 BASE_PATH=/wedding-invitation_moonlight/ npm run build`.
 
 Commits use the repo-local identity `MohsinAli088 <223065563+MohsinAli088@users.noreply.github.com>`. This PC's global Git identity and its signed-in GitHub account belong to someone else. Don't pull credentials out of `../wedding-website`'s remote URL; the user pushes themselves.
 
