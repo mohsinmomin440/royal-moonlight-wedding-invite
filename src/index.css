@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-night: #0b0a24;
+  --color-midnight: #141038;
+  --color-dusk: #2b2459;
+  --color-gold: #e2b866;
+  --color-gold-soft: #f6dfa4;
+  --color-moon: #f8f2e4;
+  --color-rust: #a8430a;
+  --color-leaf: #3f8a3f;
+
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-display: 'Marcellus', 'Cormorant Garamond', serif;
+  --font-gujarati: 'Noto Serif Gujarati', 'Cormorant Garamond', serif;
+  --font-devanagari: 'Noto Serif Devanagari', 'Cormorant Garamond', serif;
+
+  --ease-silk: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    @apply bg-night font-serif text-moon antialiased;
+    background:
+      radial-gradient(ellipse at 50% 0%, #2b2459 0%, transparent 55%),
+      radial-gradient(ellipse at 100% 60%, rgb(168 67 10 / 0.12), transparent 45%),
+      linear-gradient(180deg, #141038, #0b0a24 40%, #07061a);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(100deg, #a8812f, #ffe7b0 35%, #e2b866 55%, #ffcf7a 75%, #a8812f);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glass {
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.06), rgb(255 255 255 / 0.02));
+    border: 1px solid rgb(226 184 102 / 0.35);
+    backdrop-filter: blur(4px);
+  }
+  .eyebrow { @apply font-display text-xs tracking-[0.32em] uppercase text-gold-soft/85; }
+  /* opaque card used for the stacking event cards */
+  .ev-card {
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(226 184 102 / 0.16), transparent 60%),
+      linear-gradient(180deg, #221c4f, #141038);
+    border: 1px solid rgb(226 184 102 / 0.45);
+    box-shadow: 0 -10px 30px rgb(0 0 0 / 0.45);
+  }
+}
+
+/* ---------- motion ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 1s var(--ease-silk), transform 1s var(--ease-silk); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* "write": script text revealed left to right, like a pen stroke */
+/* A soft-edged mask slides from left to right. (clip-path here made Chrome drop
+   gradient text painted with background-clip: text, so the names vanished.) */
+.reveal-write {
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 300% 100%;
+  mask-size: 300% 100%;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: -webkit-mask-position 2s cubic-bezier(0.65, 0, 0.35, 1), mask-position 2s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.reveal-write.in { -webkit-mask-position: 0 0; mask-position: 0 0; }
+
+/* "pop": scale in with a little overshoot */
+.reveal-pop { opacity: 0; transform: scale(0.6); transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.reveal-pop.in { opacity: 1; transform: none; }
+
+/* "draw": SVG strokes trace themselves once their Reveal is in view */
+.draw path, .draw line { stroke-dasharray: 220; stroke-dashoffset: 220; transition: stroke-dashoffset 2.2s ease 0.3s; }
+.in .draw path, .in .draw line, .draw.in path, .draw.in line { stroke-dashoffset: 0; }
+
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.bob { animation: bob 4s ease-in-out infinite; }
+
+@keyframes swing { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+.swing { transform-origin: top center; animation: swing 3.6s ease-in-out infinite; }
+
+@keyframes ring { 0% { transform: scale(0.9); opacity: 0.8; } 100% { transform: scale(1.8); opacity: 0; } }
+.ring { animation: ring 2.4s ease-out infinite; }
+
+@keyframes fly {
+  0% { transform: translate(-15vw, 0) scale(var(--s, 1)); }
+  50% { transform: translate(50vw, -6vh) scale(var(--s, 1)); }
+  100% { transform: translate(115vw, 2vh) scale(var(--s, 1)); }
+}
+.fly { animation: fly var(--t, 18s) linear infinite; animation-delay: var(--delay, 0s); }
+@keyframes flap { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(-0.6); } }
+.flap { transform-origin: center; transform-box: fill-box; animation: flap 0.5s ease-in-out infinite; }
+
+@keyframes flicker { 0%, 100% { opacity: 1; transform: scale(1); } 40% { opacity: 0.8; transform: scale(0.92, 1.06); } 70% { opacity: 0.95; transform: scale(1.04, 0.96); } }
+.flicker { transform-origin: center bottom; transform-box: fill-box; animation: flicker 1.4s ease-in-out infinite; }
+
+@keyframes twinkle { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.star { animation: twinkle var(--d, 3s) ease-in-out infinite; animation-delay: var(--delay, 0s); }
+
+@keyframes moonGlow {
+  0%, 100% { filter: drop-shadow(0 0 30px rgb(251 243 220 / 0.45)); }
+  50% { filter: drop-shadow(0 0 60px rgb(251 243 220 / 0.75)); }
+}
+.moon-glow { animation: moonGlow 4s ease-in-out infinite; }
+
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float { animation: floatY 6s ease-in-out infinite; }
+
+@keyframes scrollCue { 0% { transform: translateY(0); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 0; } }
+.scroll-cue { animation: scrollCue 1.8s ease-in-out infinite; }
+
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+.gold-text.shimmer { background-size: 200% auto; animation: shimmer 6s linear infinite; }
+
+@keyframes lanternSway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+.sway { transform-origin: top center; animation: lanternSway 5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .star, .moon-glow, .float, .scroll-cue, .gold-text.shimmer, .sway,
+  .bob, .swing, .ring, .fly, .flap, .flicker { animation: none; }
+  .fly { display: none; }
+  .reveal-pop { opacity: 1; transform: none; transition: none; }
+  .reveal-write { -webkit-mask-image: none; mask-image: none; transition: none; }
+  .draw path, .draw line { stroke-dashoffset: 0; transition: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* dev-only screenshot mode (see App.jsx) */
+.shot .reveal, .shot .reveal-pop { opacity: 1; transform: none; transition: none; }
+.shot .reveal-write { -webkit-mask-image: none; mask-image: none; transition: none; }
+.shot .draw path, .shot .draw line { stroke-dashoffset: 0; transition: none; }
+.shot header { min-height: 1000px; }
