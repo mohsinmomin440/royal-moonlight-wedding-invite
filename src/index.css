@@ -290,7 +290,7 @@
   transition: opacity 0.6s ease;
 }
 .door-seal .mk-crest-opener {
-  width: clamp(58px, 16vw, 92px);
+  width: clamp(84px, 24vw, 124px);
   height: auto;
   margin-bottom: 4px;
   filter: drop-shadow(0 0 18px rgba(246, 223, 164, 0.28));
@@ -305,8 +305,9 @@
 .door-seal .in {
   font-family: var(--font-script);
   color: var(--gold-soft);
-  font-size: clamp(2.4rem, 11vw, 3.4rem);
+  font-size: clamp(2rem, 9.4vw, 3.4rem);
   line-height: 1.2;
+  white-space: nowrap;
   text-shadow: 0 0 22px rgba(255, 214, 140, 0.25);
 }
 .o-moon {
