@@ -1,30 +1,28 @@
-# Yatin & Prarthana — Moonlit invitation
+# Kajal weds Mihir · Wedding Invite
 
-A single-page wedding invite (React 19 + Vite + Tailwind CSS v4) in the flow of a
-"tap the moon" digital invitation:
-
-1. Intro — tap the moon to begin (starts the music)
-2. Hero — names, "Together with their families", scroll cue
-3. Blessing — શ્રી ગણેશાય નમઃ, shloka, kuldevi lines
-4. Save the Date — scratch-to-reveal gold foil + live countdown
-5. Couple — arched photo, groom & bride with parents
-6. Our Story — timeline
-7. Our Moments — photo gallery with lightbox (← → Esc)
-8. The Celebrations — all seven Janam events, each with a map link
-9. Venue — Google Maps button
-10. With Best Compliments From — family list, contact, sign-off
-
-## Edit content
-- `src/data/content.js` — copied from `../wedding-website`, the docx wording (events, family, names).
-- `src/data/extra.js` — everything not in the docx. Lines marked **PLACEHOLDER** need real content:
-  - couple photo → `public/photos/couple.jpg`, then `couplePhoto: 'couple.jpg'`
-  - gallery → files in `public/photos/`, listed in `gallery: [...]`
-  - `story` milestones, `contact` name and phone
+#TheMKStory: a moonlit, single-page wedding invitation built with React 19, Vite and Tailwind CSS v4.
 
 ## Commands
+
 ```bash
-npm run dev      # http://localhost:5173
-npm run build    # → dist/
+npm install
+npm run dev       # dev server (http://localhost:5173)
+npm run build     # production build to dist/
+npm run preview   # serve dist/
 ```
-Dev-only URL switches: `?skipIntro`, `?shot` (shows every section without scroll animations),
-`?only=<id>` (renders one section: hero, blessing, date, couple, story, moments, events, venue, family).
+
+## Editing content
+
+Almost all invite content lives in `src/data/inviteData.ts`:
+
+- `EVENTS`: Mayra, Sangeet, Carnival and Wedding. Leave `time` / `place` as `''` to show "to be announced"; filling `place` also shows a "View on Map" button.
+- `RSVP_CONTACTS`: add `{ name, phone }` entries for the closing RSVP panel.
+- `TARGET_WEDDING_DATE`: the countdown target.
+- `STORY_CHAPTERS` and `PHOTOS`: the story and gallery.
+
+Artwork, photos and music are served locally from `public/media/`.
+
+## Deployment
+
+- **Vercel**: builds with base `/` (see `vercel.json` for caching).
+- **GitHub Pages**: `.github/workflows/deploy.yml` builds on every push to `main` with `BASE_PATH=/<repo-name>/`, which `vite.config.ts` uses as the base.
